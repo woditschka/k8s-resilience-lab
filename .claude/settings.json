@@ -2,6 +2,11 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
+  "permissions": {
+    "ask": [
+      "Edit(/scripts/agent-team/**)"
+    ]
+  },
   "enabledPlugins": {
     "agent-team-go@agent-team": true
   },
@@ -10,7 +15,7 @@
       "source": {
         "source": "github",
         "repo": "woditschka/agentic-coding-reference",
-        "ref": "v0.4.13"
+        "ref": "mp-v0.7.0"
       }
     }
   }

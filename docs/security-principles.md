@@ -35,7 +35,7 @@ The classes below derive from the dependency policy and threat model in `docs/sy
 
 ## Standing Gaps
 
-Checks the project does not run, and why. A reviewer states a listed gap in one clause and raises nothing for it. A gap not listed here is raised once, as a `clarify` finding to the owner, and then listed.
+Checks the project does not run, and why. A reviewer states a listed gap in one clause and raises nothing for it. A gap not listed here is a finding; the `security-checks` skill says how it is raised and how it reaches this list.
 
 - **Image digest pinning** is not in force. The cluster and Descheduler images are pinned by tag only.
 - **Dependency vulnerability scanning** runs in the build, not in the gate. `make vuln-check` needs the network, so the gate command does not invoke it and an agent cannot run it.

@@ -49,7 +49,7 @@ Every gate run pays the detector's slower timing. A run's cost stays dominated b
 
 A failure under the detector is a defect to fix. Dropping the check is not a way to make it pass.
 
-A contributor on Linux installs a C compiler (`CLAUDE.md` § Toolchain). macOS needs none.
+A contributor on Linux installs a C compiler (`AGENTS.md` § Toolchain). macOS needs none.
 
 A stuck run now ends at a wait of the lab's own, naming what it waited for, rather than at the toolchain's deadline naming the package. The stated timeout is raised by a reviewed change where the lab outgrows it, and the gate's wall time stays the Scenarios' own cost.
 

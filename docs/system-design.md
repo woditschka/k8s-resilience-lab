@@ -38,7 +38,7 @@ A Scenario is a Go function over a `lab.Scenario`, each line one Step, per [the 
 │   └── timeline/       # the Timeline folder, its file names and its JSON Lines format
 ├── timelines/          # every run's filed Timelines, git-ignored
 ├── .golangci.yml       # lint configuration carrying the module rules
-└── Makefile            # the gate command and the targets it runs
+└── Makefile            # the checks as one command, and its targets
 ```
 
 `internal/scenario` and `internal/timeline` import no `k8s.io/...` package, per [the KWOK ADR](adr/2026-10-03-go-program-on-a-kwok-simulated-cluster.md) and [the Timeline ADR](adr/2026-10-05-timeline-from-the-watch-stream.md). `internal/timeline` imports `internal/scenario` and the standard library alone; a recording delivers entries to a one-method sink in `internal/cluster`. `internal/live` imports `internal/scenario` and the standard library alone, and only `cmd/lab` imports it, per [the Live view ADR](adr/2026-10-21-the-live-view-is-served-on-loopback-from-one-shared-observation.md). `internal/modulerules` imports the standard library alone, per the KWOK ADR. Kubernetes types stay inside `internal/cluster`, whose mapper alone names both a Kubernetes and a `scenario` type. `internal/lab` is the one package naming both a Step and the provisioned Simulated Cluster. No package imports a kubeconfig, home-directory or credential-plugin package, calls in-cluster configuration, or reads a home-directory file. The one home-relative path is an engine socket candidate, per [the engine ADR](adr/2026-10-03-lab-provisioned-simulated-cluster.md).
@@ -130,7 +130,7 @@ A held run's Timeline keeps recording until the lab stops, per [the Timeline ADR
 
 | Contract | Purpose | Source | Implements |
 |----------|---------|--------|------------|
-| `make ci` | The gate command, failing on the first check that fails. Its tests run under the race detector, per [ADR: The gate runs the tests under the race detector](adr/2026-10-04-race-detector-in-the-gate.md). Its timeout and `-parallel` flag follow § Scale and Load | `Makefile` | REQ-SIM-004, REQ-SIM-007, REQ-SIM-011, REQ-SIM-014, REQ-SIM-035 |
+| `make ci` | The gate's build checks as one command, failing on the first check that fails. Its tests run under the race detector, per [ADR: The gate runs the tests under the race detector](adr/2026-10-04-race-detector-in-the-gate.md). Its timeout and `-parallel` flag follow § Scale and Load | `Makefile` | REQ-SIM-004, REQ-SIM-007, REQ-SIM-011, REQ-SIM-014, REQ-SIM-035 |
 | `make test-unit`, `make test-integration` | Run the tests needing no container engine, tagged `unit`, or those needing one, tagged `integration`; `make test` runs both, per [ADR: The lab's tests divide at the container engine by build constraint](adr/2026-11-11-the-tests-divide-at-the-container-engine-by-build-constraint.md) | `Makefile` | REQ-SIM-035 |
 | Test-kind rule test | Fails when a test file holding a test function carries not exactly one of the two constraints, or an engine-free one reaches the engine | `internal/cluster/testkinds_test.go` | REQ-SIM-035 |
 | `make demo` | Starts an Interactive run and opens its Live view through the machine's opener | `Makefile` | REQ-SIM-032 |

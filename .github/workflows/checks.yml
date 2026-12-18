@@ -1,4 +1,5 @@
-# Server-side mirror of the local gate (`make ci`, declared in scripts/layout.toml).
+# Server-side mirror of the local gate: `make ci` runs the checks scripts/stack.sh
+# binds for the gate command declared in scripts/layout.toml.
 # Runs the full gate on every push to main and every pull request, then reports
 # the result: a public record that the pushed code passed. It gates a merge only
 # where branch protection requires this check.
@@ -38,7 +39,7 @@ jobs:
         with:
           go-version-file: go.mod
       # The released binary, never `go run` (see the Makefile). The version
-      # mirrors the Toolchain table in CLAUDE.md, and the install script is read
+      # mirrors the Toolchain table in AGENTS.md, and the install script is read
       # at that release's commit; it verifies the binary's checksum.
       - name: Install the pinned golangci-lint
         env:

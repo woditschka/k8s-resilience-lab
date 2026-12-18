@@ -119,7 +119,7 @@ An Interactive run carries out its Scenario's Steps up to the first When, then n
 
 ## Quick Start
 
-Needed once: Go at the version in the Toolchain table of [CLAUDE.md](CLAUDE.md), and a container engine reachable over a Unix socket, such as Docker Desktop or Rancher Desktop. The lab probes the usual socket paths and honours a `unix://` `DOCKER_HOST`.
+Needed once: Go at the version in the Toolchain table of [AGENTS.md](AGENTS.md), and a container engine reachable over a Unix socket, such as Docker Desktop or Rancher Desktop. The lab probes the usual socket paths and honours a `unix://` `DOCKER_HOST`.
 
 ```bash
 git clone https://github.com/woditschka/k8s-resilience-lab.git
@@ -188,7 +188,7 @@ The documents behind the code:
 | [docs/security-principles.md](docs/security-principles.md) | The threat model's ground rules |
 | [docs/ubiquitous-language.md](docs/ubiquitous-language.md) | The vocabulary every document and Scenario shares |
 | [scenarios/README.md](scenarios/README.md) | Every Scenario and the Steps and settings one may write |
-| [CLAUDE.md](CLAUDE.md) | The maintainer's guide: toolchain, build, conventions and the agent workflow |
+| [AGENTS.md](AGENTS.md) | The maintainer's guide: toolchain, build, conventions and the agent workflow |
 
 ## Disclaimer
 

@@ -1,7 +1,8 @@
-# The lab's gate command and the targets it sequences.
+# The lab's checks as one command, and the targets it sequences.
 #
-# `make ci` is the one command that decides whether the lab is sound. It is
-# declared as the gate command in scripts/layout.toml [gate].
+# `make ci` is the one command that decides whether the lab is sound. The gate
+# command in scripts/layout.toml [gate] runs the same targets through
+# scripts/stack.sh, so a target added to ci is bound there too.
 #
 # golangci-lint is a released binary, never `go run`: upstream discourages `go run`
 # because it builds the linter against this module's Go version instead of the
